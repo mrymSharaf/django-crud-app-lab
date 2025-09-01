@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block head %}
+{% endblock head %}
+
+{% block body %}
+
+    <h1>Vet details</h1>
+    <p>Vet:<strong> {{vet.vet_name}}</strong> - clinic: {{vet.vet_clinic}}</p>
+
+    <a href="{% url 'vet-update' vet.pk %}">Edit</a> 
+
+    <br></br>
+
+    <form method="post" action="{% url 'vet-delete' vet.id%}">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+    </form>
+
+    <hr></hr>
+
+    <h2>Cats in this clinic:</h2>
+    {% if vet.cats.all %}
+    <ul>
+        {% for cat in vet.cats.all %}
+            <li>
+                <a href="{% url 'cat-details' id=cat.id %}">{{ cat.name }}</a> 
+            </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+        <p>No cats assigned to this vet</p>
+    {% endif %}
+
+{% endblock body %}

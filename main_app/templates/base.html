@@ -1,0 +1,36 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <nav>
+        {% if user.is_authenticated%}
+            <a href="{% url 'cat-create'%}">Create Cats</a> |
+            <a href="{% url 'vet-create'%}">Create Vet</a> |
+            <form action="/auth/logout/" method="post">
+                {% csrf_token %}
+                <button>Logout</button>
+            </form>
+
+        {% else %}
+                <a href="{% url 'signup'%}">Signup</a> | 
+                <a href="{% url 'login'%}">Login</a> | 
+        {% endif %}
+        
+        <a href="{% url 'cat-list'%}">Cats</a> | 
+        <a href="{% url 'vet-list'%}">Vet</a> | 
+    </nav>
+
+    {% block head %}
+    {% endblock  %}
+
+    {% block body%}
+    {% endblock %}
+    
+</body>
+</html>

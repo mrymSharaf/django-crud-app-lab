@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block head %}
+
+{% endblock head %}
+
+
+{% block body %}
+
+    <h1>all vets</h1>
+    {% for one_vet in vets  %}
+        <p><strong> {{one_vet.vet_name}}</strong> - {{one_vet.vet_clinic}} clinic</p>
+        <a href="{% url 'vet-details' one_vet.id%}"> Vet Details</a>
+    {% endfor %}
+
+{% endblock body %}

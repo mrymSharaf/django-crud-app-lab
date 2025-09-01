@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block head %}
+
+{% endblock head %}
+
+{% block body %}
+    <h1>cat list</h1>
+
+    {% for cat in cats %}
+        <h2>Name: {{cat.name}}</h2>
+        <p>cat's vet:{{cat.vet}}</p>
+
+        {% if cat.is_alive%}
+            <p>cat is alive!</p>
+        {% else%}
+            <p>the cat passed away</p>
+        {% endif %}
+
+        <a href="{% url 'cat-details' id=cat.id%}">Cat Details</a>
+
+    {% endfor %}
+    
+{% endblock body %}
+

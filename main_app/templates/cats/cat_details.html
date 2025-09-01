@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block head %}
+{% endblock head %}
+
+{% block body %}
+
+    <h1>Cat details</h1>
+    <h2>Cats Name: {{found_cat.name}}</h2>
+    <p>Cats Age: {{found_cat.age}}</p>
+
+    <p>Cat's vet: 
+        {%if found_cat.vet%}
+            <a href="{% url 'vet-details' pk=found_cat.vet.id %}"> {{ found_cat.vet.vet_name }} </a>
+        {% else %}
+            <p>None</p>
+        {% endif %}
+    </p>
+
+    {% if found_cat.is_alive%}
+        <p>cat is alive!</p>
+    {% else%}
+        <p>the cat passed away :/</p>
+    {% endif %}
+
+    <a href="{% url 'cat-update' id=found_cat.id %}">edit</a>
+    
+    <br></br>
+
+    <form action="{% url 'cat-delete' found_cat.id %}" method='post'>
+        {% csrf_token %}
+        <button type="submit">delete</button>
+    </form>
+
+{% endblock %}

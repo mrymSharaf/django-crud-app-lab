@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block head %}
+
+{% endblock head %}
+
+{% block body %}
+
+    {%if cat%}
+        <h1>update {{cat.name}}</h1>
+    {%else%}
+        <h1>Create a new Cat</h1>
+    {% endif %}
+
+   <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+   
+        {%if cat%}
+            <button type="submit">update</button>
+        {%else%}
+            <button type="submit">create cat</button>
+        {% endif %}
+
+    </form>
+
+{% endblock body %}
+
+
+

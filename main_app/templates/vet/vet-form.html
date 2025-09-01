@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block head %}
+{% endblock head %}
+
+{% block body %}
+
+    {%if vet%}
+        <h1>update {{vet.vet_name}}</h1>
+    {%else%}
+        <h1>Create a new vet</h1>
+    {% endif %}
+
+    <form method="post">
+       {% csrf_token %}
+       {{form.as_p}}
+
+       {%if vet%}
+            <button type="submit">update {{vet.name}}</button>
+        {%else%}
+             <button type="submit">create vet</button>
+        {% endif %}
+
+    </form>
+    
+{% endblock body %}
+
